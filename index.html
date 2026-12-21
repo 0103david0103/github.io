@@ -12,335 +12,541 @@ body{margin:0;background:#faf8f5;color:#1f1b18;font-family:Pretendard,-apple-sys
 a{color:#b3122a;text-decoration:none}a:hover{color:#7d0c1d;text-decoration:underline}
 button{font:inherit}
 .serif{font-family:'Noto Serif KR',serif}
-.mono{font-family:ui-monospace,Menlo,monospace}
 .site{container-type:inline-size;min-height:100vh;display:flex;flex-direction:column}
 .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,3cqi,32px);padding-right:clamp(20px,3cqi,32px)}
+.pad{padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px)}
 .eyebrow{font-size:14px;font-weight:700;color:#b3122a}
 .h2{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(26px,3cqi,38px);line-height:1.4;font-weight:700}
+.h3{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(22px,2.4cqi,28px);font-weight:700}
+.lead{margin:0;font-size:17px;line-height:1.8;color:#3d3632}
 .ph{display:flex;align-items:flex-end;background:repeating-linear-gradient(135deg,#efe7df 0 12px,#e8ded4 12px 24px)}
-.ph span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7a6a5e}
-.btn-red{background:#b3122a;color:#fff;border:0;cursor:pointer;font-weight:700}
-.btn-red:hover{background:#8f0e21}
+.ph>span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#6f6660}
+.btn-red{display:inline-block;background:#b3122a;color:#fff;border:0;cursor:pointer;font-weight:700}
+.btn-red:hover{background:#8f0e21;color:#fff;text-decoration:none}
+.btn-line{display:inline-block;background:transparent;color:#1f1b18;border:1px solid #1f1b18;font-weight:700;cursor:pointer}
+.btn-line:hover{background:#1f1b18;color:#faf8f5;text-decoration:none}
 .plain{color:inherit}.plain:hover{color:inherit;text-decoration:none}
+.todo{display:inline-block;background:#fff4d6;color:#6b4e00;border:1px dashed #c9a43a;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.white{background:#fff;border-top:1px solid #ede7e0;border-bottom:1px solid #ede7e0}
+.box{background:#fff;border:1px solid #ede7e0;border-radius:16px;padding:24px}
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.7;color:#3d3632}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:12px 16px;font-size:15px;line-height:1.7}
+.dl dt{font-weight:700}.dl dd{margin:0;color:#4d4540}
 [hidden]{display:none!important}
 
-/* 상단 유틸 바 · 헤더 */
-.util{background:#f1ebe4;color:#5a524c;font-size:13px}
-.util .wrap{padding-top:8px;padding-bottom:8px;display:flex;justify-content:flex-end;gap:20px;padding-left:32px;padding-right:32px}
-.util a{color:inherit}
 header{background:#faf8f5;border-bottom:1px solid #e8e2db;position:sticky;top:0;z-index:50}
 .hdr{padding-top:16px;padding-bottom:16px;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;color:inherit}
 .logo:hover{text-decoration:none;color:inherit}
 .logo-mark{width:36px;height:36px;border-radius:50%;background:#b3122a;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Noto Serif KR',serif;font-weight:700;font-size:13px;flex-shrink:0}
-.nav{display:flex;gap:4px;flex:1;justify-content:center}
-.nav a{padding:10px 18px;font-size:16px;font-weight:600;border-radius:6px;color:#1f1b18}
+.nav{display:flex;gap:2px;flex:1;justify-content:flex-end}
+.nav a{padding:10px 16px;font-size:16px;font-weight:600;border-radius:6px;color:#1f1b18}
 .nav a:hover{background:#f1ebe4;text-decoration:none}
 .nav a.on,.mnav a.on{color:#b3122a}
-.donate{padding:12px 26px;border-radius:999px;font-size:15px}
 .burger{display:none;width:44px;height:44px;border:0;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;margin-left:auto}
 .burger span{width:22px;height:2px;background:#1f1b18}
 .mnav{border-top:1px solid #e8e2db;padding:8px 20px 20px;display:flex;flex-direction:column}
 .mnav a{padding:16px 4px;font-size:17px;font-weight:600;border-bottom:1px solid #ede7e0;color:#1f1b18}
 .mnav a:hover{text-decoration:none}
-@media (max-width:768px){
-  .util,.nav,.hdr .donate{display:none}
-  .burger{display:flex}
-}
-@media (min-width:769px){.mnav{display:none!important}}
+@media (max-width:900px){.nav{display:none}.burger{display:flex}}
+@media (min-width:901px){.mnav{display:none!important}}
 
-/* 목록 행 */
-.row-link{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #e8e2db;color:#1f1b18}
-.row-link:hover{color:#b3122a;text-decoration:none}
 .card{border-radius:16px;background:#faf8f5;border:1px solid #ede7e0;overflow:hidden;display:flex;flex-direction:column;color:inherit}
 .card:hover{border-color:#b3122a;text-decoration:none;color:inherit}
-.faq-q{width:100%;display:flex;justify-content:space-between;gap:12px;padding:18px 0;cursor:pointer;font-size:16px;font-weight:600;background:none;border:0;text-align:left;color:#1f1b18}
+.row-link{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #e8e2db;color:#1f1b18}
+.row-link:hover{color:#b3122a;text-decoration:none}
+.row-link>span:first-child{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.row-link>span:last-child{font-size:14px;color:#6f6660;flex-shrink:0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1f1b18;padding-bottom:14px}
+.sec-head h2,.sec-head h3{margin:0;font-size:22px;font-weight:700}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:12px;padding:20px 0;cursor:pointer;font-size:17px;font-weight:700;background:none;border:0;text-align:left;color:#1f1b18}
 .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
 .field input,.field textarea{font:inherit;font-weight:400;font-size:16px;padding:14px;border:1px solid #d9d1c8;border-radius:10px;background:#faf8f5;color:#1f1b18}
+.req{color:#b3122a}
 .chip{border:1px solid #d9d1c8;background:#fff;color:#1f1b18;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
 .chip[aria-pressed="true"]{background:#b3122a;color:#fff;border-color:#b3122a}
 .contact-card{border:1px solid #3d3631;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px;color:#faf8f5}
 a.contact-card:hover{border-color:#f0a0aa;text-decoration:none;color:#faf8f5}
+.timeline{display:flex;flex-direction:column}
+.timeline>div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-top:1px solid #ede7e0}
+.timeline b{font-size:17px;color:#b3122a;font-variant-numeric:tabular-nums}
+.timeline span{font-size:16px;line-height:1.7}
+.org{display:flex;flex-direction:column;gap:0}
+.org>div{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:8px 24px;padding:16px 0;border-top:1px solid #ede7e0;font-size:15px;line-height:1.7}
+.org b{font-weight:700}
+.org span{color:#4d4540}
+@media (max-width:640px){.org>div{grid-template-columns:1fr}.timeline>div{grid-template-columns:72px 1fr;gap:14px}.dl{grid-template-columns:96px 1fr}}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.links li{padding:14px 0;border-top:1px solid #ede7e0;font-size:15px;line-height:1.7;color:#4d4540}
+.links li b{color:#1f1b18}
+.links a{font-size:14px;word-break:break-all}
+.partner{min-height:64px;border:1px solid #e8e2db;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:14px;font-weight:600;color:#4d4540}
 </style>
 </head>
 <body>
 <div class="site">
-
-<div class="util">
-  <div class="wrap">
-    <a href="#">로그인</a><a href="#">회원가입</a><a href="#">기부금영수증 발급</a>
-  </div>
-</div>
 
 <header>
   <div class="wrap hdr">
     <a href="#home" class="logo" aria-label="한국가톨릭레드리본 홈">
       <div class="logo-mark">로고</div>
       <div style="display:flex;flex-direction:column;line-height:1.25">
-        <span style="font-size:11px;color:#7a716a">사단법인</span>
+        <span style="font-size:11px;color:#6f6660">사단법인</span>
         <span class="serif" style="font-weight:700;font-size:18px">한국가톨릭레드리본</span>
       </div>
     </a>
     <nav class="nav" aria-label="주 메뉴">
-      <a href="#about" data-nav="about">소개</a>
-      <a href="#programs" data-nav="programs">주요사업</a>
-      <a href="#home" data-nav="home">알림·소식</a>
-      <a href="#contact" data-nav="contact">상담·문의</a>
+      <a href="#about" data-nav="about">단체 소개</a>
+      <a href="#programs" data-nav="programs">주요 사업</a>
+      <a href="#hiv" data-nav="hiv">HIV/AIDS 바로알기</a>
+      <a href="#contact" data-nav="contact">상담·지원 안내</a>
+      <a href="#news" data-nav="news">소식·투명경영</a>
     </nav>
-    <button class="btn-red donate">후원하기</button>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="모바일 메뉴">
-    <a href="#about" data-nav="about">소개</a>
-    <a href="#programs" data-nav="programs">주요사업</a>
-    <a href="#home" data-nav="home">알림·소식</a>
-    <a href="#contact" data-nav="contact">상담·문의</a>
-    <button class="btn-red" style="margin-top:16px;padding:15px;border-radius:10px;font-size:16px">후원하기</button>
+    <a href="#about" data-nav="about">단체 소개</a>
+    <a href="#programs" data-nav="programs">주요 사업</a>
+    <a href="#hiv" data-nav="hiv">HIV/AIDS 바로알기</a>
+    <a href="#contact" data-nav="contact">상담·지원 안내</a>
+    <a href="#news" data-nav="news">소식·투명경영</a>
   </nav>
 </header>
 
 <main style="flex:1">
 
-<!-- ───────── 메인 ───────── -->
+<!-- ═════════ 메인 ═════════ -->
 <div data-page="home">
   <section class="wrap" style="padding-top:clamp(40px,5cqi,72px);padding-bottom:clamp(56px,7cqi,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,4cqi,56px);align-items:center">
     <div style="display:flex;flex-direction:column;gap:24px">
-      <span class="eyebrow" style="letter-spacing:0.04em">HIV 감염인과 함께 걷는 가톨릭 공동체</span>
-      <h1 class="serif" style="margin:0;font-weight:700;font-size:clamp(34px,4.8cqi,60px);line-height:1.3;letter-spacing:-0.02em">편견이 머문 자리에<br>사랑이 머물도록</h1>
-      <p style="margin:0;font-size:clamp(16px,1.5cqi,18px);line-height:1.8;color:#4d4540;max-width:500px;text-wrap:pretty">한국가톨릭레드리본은 HIV 감염인이 차별 없이 치료받고, 일상을 회복하고, 공동체 안에서 함께 살아갈 수 있도록 곁을 지킵니다.</p>
+      <h1 class="serif" style="margin:0;font-weight:700;font-size:clamp(32px,4.4cqi,54px);line-height:1.35;letter-spacing:-0.02em">질병과 편견 너머,<br>존엄한 일상으로<br>함께 걷습니다</h1>
+      <p style="margin:0;font-size:clamp(16px,1.5cqi,18px);line-height:1.8;color:#4d4540;max-width:520px;text-wrap:pretty">한국가톨릭레드리본은 HIV 감염인과 AIDS 환자가 질병과 사회적 편견에서 벗어나 인간다운 삶을 이어 갈 수 있도록 상담, 생활, 의료 지원으로 곁을 지킵니다.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <button class="btn-red" style="padding:16px 28px;border-radius:999px;font-size:16px">후원으로 함께하기</button>
-        <a href="#contact" class="outline-btn" style="display:inline-block;background:transparent;color:#1f1b18;border:1px solid #1f1b18;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px" onmouseover="this.style.background='#1f1b18';this.style.color='#faf8f5'" onmouseout="this.style.background='transparent';this.style.color='#1f1b18'">비밀 상담 신청</a>
+        <a href="#contact" class="btn-red" style="padding:16px 28px;border-radius:999px;font-size:16px">상담 안내 받기</a>
+        <a href="#news" class="btn-line" style="padding:16px 28px;border-radius:999px;font-size:16px">소식 보기</a>
       </div>
+      <ol aria-label="연혁 요약" style="list-style:none;margin:0;padding:18px 0 0;border-top:1px solid #e8e2db;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:#5a524c">
+        <li><b style="color:#b3122a">1995</b> 한국가톨릭에이즈협의회 출발</li>
+        <li aria-hidden="true" style="color:#b3a89f">→</li>
+        <li><b style="color:#b3122a">2007</b> 주교회의 사회복지위원회 공식 인준</li>
+        <li aria-hidden="true" style="color:#b3a89f">→</li>
+        <li><b style="color:#b3122a">2009</b> 사단법인 설립 인준</li>
+      </ol>
     </div>
     <div class="ph" style="position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:repeating-linear-gradient(135deg,#efe7df 0 14px,#e8ded4 14px 28px);padding:20px">
-      <span style="font-size:12px;background:rgba(255,255,255,0.85);padding:6px 10px;border-radius:4px">메인 사진 — 봉사자와 감염인이 함께한 장면</span>
-      <div style="position:absolute;left:20px;right:20px;top:20px;background:rgba(250,248,245,0.94);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;max-width:340px">
-        <span class="serif" style="font-size:17px;line-height:1.6;font-family:'Noto Serif KR',serif;color:#1f1b18">“내가 너희를 사랑한 것처럼 너희도 서로 사랑하여라.”</span>
-        <span style="font-size:13px;color:#7a716a;font-family:Pretendard,sans-serif">요한 15,12</span>
+      <span style="font-size:12px;background:rgba(255,255,255,0.85);padding:6px 10px;border-radius:4px">메인 그림 — 얼굴이 드러나지 않는 그림</span>
+      <div style="position:absolute;left:20px;right:20px;top:20px;background:rgba(250,248,245,0.95);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;max-width:340px">
+        <span style="font-size:13px;font-weight:700;color:#b3122a">비밀이 보장되는 상담</span>
+        <span class="serif" style="font-size:17px;line-height:1.6">실명 대신 별칭으로도 신청할 수 있어요.</span>
       </div>
     </div>
   </section>
 
-  <section style="background:#fff;border-top:1px solid #ede7e0;border-bottom:1px solid #ede7e0">
-    <div class="wrap" style="padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px);display:flex;flex-direction:column;gap:40px">
+  <section class="white">
+    <div class="wrap pad" style="display:flex;flex-direction:column;gap:40px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
         <div style="display:flex;flex-direction:column;gap:10px">
           <span class="eyebrow">주요 사업</span>
-          <h2 class="h2">한 사람의 삶 전체를 돌봅니다</h2>
+          <h2 class="h2">감염인의 일상 회복을 위해<br>네 가지 길로 동행합니다</h2>
         </div>
         <a href="#programs" style="font-weight:600;font-size:15px">사업 자세히 보기 →</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px">
         <a href="#programs" class="card">
-          <div class="ph" style="aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:12px"><span>사업 사진 — 생활 지원</span></div>
+          <div class="ph" style="aspect-ratio:16/10;padding:12px"><span>그림 — 상담·생활 지원</span></div>
           <div style="padding:22px;display:flex;flex-direction:column;gap:8px">
-            <h3 style="margin:0;font-size:19px;font-weight:700">취약계층 감염인 지원</h3>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">노숙·무연고, 임산부, 외국인 감염인처럼 도움이 닿기 어려운 이들의 생활과 치료를 지원합니다.</p>
+            <h3 style="margin:0;font-size:19px;font-weight:700">상담·생활 지원</h3>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">심리상담과 생활·반찬 지원으로 감염인이 일상의 안정을 되찾도록 곁에서 돕습니다.</p>
           </div>
         </a>
         <a href="#programs" class="card">
-          <div class="ph" style="aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:12px"><span>사업 사진 — 병원 동행</span></div>
+          <div class="ph" style="aspect-ratio:16/10;padding:12px"><span>그림 — 쉼터·요양 연계</span></div>
+          <div style="padding:22px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0;font-size:19px;font-weight:700">쉼터·요양 연계</h3>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">머물 곳이 필요한 분께 쉼터와 요양·재활시설을 연계해 회복의 시간을 함께합니다.</p>
+          </div>
+        </a>
+        <a href="#programs" class="card">
+          <div class="ph" style="aspect-ratio:16/10;padding:12px"><span>그림 — 의료비 지원</span></div>
           <div style="padding:22px;display:flex;flex-direction:column;gap:8px">
             <h3 style="margin:0;font-size:19px;font-weight:700">의료비 지원</h3>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">비급여 항목을 포함한 병원비와 입원 물품을 지원해 치료가 중단되지 않도록 돕습니다.</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">치료가 끊기지 않도록 의료비를 지원하고 필요한 의료기관을 연결합니다.</p>
           </div>
         </a>
         <a href="#programs" class="card">
-          <div class="ph" style="aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:12px"><span>사업 사진 — 도서 나눔</span></div>
+          <div class="ph" style="aspect-ratio:16/10;padding:12px"><span>그림 — 인식개선·연대</span></div>
           <div style="padding:22px;display:flex;flex-direction:column;gap:8px">
-            <h3 style="margin:0;font-size:19px;font-weight:700">교정시설 감염인 지원</h3>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">교정시설 안의 감염인에게 편지와 책, 접견 상담으로 안부를 전하고 출소 후의 삶을 준비합니다.</p>
-          </div>
-        </a>
-        <a href="#programs" class="card">
-          <div class="ph" style="aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:12px"><span>사업 사진 — 쉼터</span></div>
-          <div style="padding:22px;display:flex;flex-direction:column;gap:8px">
-            <h3 style="margin:0;font-size:19px;font-weight:700">쉼터 연계 · 자립 지원</h3>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">머물 곳이 필요한 감염인을 쉼터와 지역 기관에 연계하고 다시 일상을 꾸릴 수 있도록 돕습니다.</p>
+            <h3 style="margin:0;font-size:19px;font-weight:700">인식개선·연대</h3>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#5a524c">올바른 정보를 알리는 캠페인과 월례모임·위령미사로 편견 없는 공동체를 만들어 갑니다.</p>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px);display:flex;flex-direction:column;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <span class="eyebrow">레드리본 이야기</span>
-      <h2 class="h2">곁에 있어 준 사람들의 이야기</h2>
+  <section class="wrap pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,4cqi,56px)">
+    <div style="display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3cqi,40px);border-radius:20px;background:#f1ebe4">
+      <span class="eyebrow">HIV/AIDS 바로알기</span>
+      <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px);line-height:1.45">정확히 알면, 편견은 줄어듭니다</h2>
+      <p class="lead" style="font-size:16px">HIV는 꾸준한 치료로 관리할 수 있는 만성질환입니다. 잘못된 정보가 감염인을 더 아프게 하지 않도록, 의학적으로 확인된 사실을 알립니다.</p>
+      <a href="#hiv" style="font-weight:600;font-size:15px;margin-top:auto">질문과 답 보기 →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
-      <a href="#" class="plain" style="display:flex;flex-direction:column;gap:16px">
-        <div class="ph" style="aspect-ratio:3/2;border-radius:16px;padding:12px"><span>인물 사진 — 감염인 당사자</span></div>
-        <span class="serif" style="font-size:20px;line-height:1.55;font-weight:500">“처음으로 누군가 제 이름을 불러 주었어요.”</span>
-        <span style="font-size:14px;color:#7a716a">출소 후 생활을 다시 시작한 K님 (예시)</span>
-      </a>
-      <a href="#" class="plain" style="display:flex;flex-direction:column;gap:16px">
-        <div class="ph" style="aspect-ratio:3/2;border-radius:16px;padding:12px"><span>인물 사진 — 봉사자</span></div>
-        <span class="serif" style="font-size:20px;line-height:1.55;font-weight:500">“편지 한 통이 누군가에게는 일주일을 버티는 힘이 됩니다.”</span>
-        <span style="font-size:14px;color:#7a716a">교정시설 서신 봉사자 (예시)</span>
-      </a>
-      <a href="#" class="plain" style="display:flex;flex-direction:column;gap:16px">
-        <div class="ph" style="aspect-ratio:3/2;border-radius:16px;padding:12px"><span>인물 사진 — 가족</span></div>
-        <span class="serif" style="font-size:20px;line-height:1.55;font-weight:500">“아이에게 숨기지 않아도 되는 날이 오길 기도합니다.”</span>
-        <span style="font-size:14px;color:#7a716a">감염인 가족 (예시)</span>
-      </a>
+    <div style="display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3cqi,40px);border-radius:20px;background:#fff;border:1px solid #ede7e0">
+      <span class="eyebrow">투명경영</span>
+      <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px);line-height:1.45">활동과 살림을 투명하게 알립니다</h2>
+      <p class="lead" style="font-size:16px">단체의 사업과 결산 내용은 매년 사업보고와 공시로 공개합니다.</p>
+      <ul class="list" style="font-size:15px">
+        <li>연간 사업보고서</li>
+        <li>기부금 모금액 및 활용실적</li>
+        <li>결산서류(국세청 공익법인 공시)</li>
+      </ul>
+      <a href="#news" style="font-weight:600;font-size:15px;margin-top:auto">사업보고·공시 보기 →</a>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px">
+  <section class="wrap" style="padding-bottom:clamp(56px,7cqi,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px">
     <div style="display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1f1b18;padding-bottom:14px">
-        <h2 style="margin:0;font-size:22px;font-weight:700">공지사항</h2>
-        <a href="#" style="font-size:14px;color:#5a524c">더보기 +</a>
-      </div>
+      <div class="sec-head"><h2>공지사항</h2><a href="#news" style="font-size:14px;color:#5a524c">더보기 +</a></div>
       <div style="display:flex;flex-direction:column">
-        <a href="#" class="row-link"><span style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">2026 세계 에이즈의 날 기념 미사 안내</span><span style="font-size:14px;color:#6f6660;flex-shrink:0">2026.11.24</span></a>
-        <a href="#" class="row-link"><span style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">2026년 연말정산 기부금 영수증 발급 안내</span><span style="font-size:14px;color:#6f6660;flex-shrink:0">2026.11.18</span></a>
-        <a href="#" class="row-link"><span style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">취약계층 HIV 감염인 지원사업 담당 사회복지사 모집</span><span style="font-size:14px;color:#6f6660;flex-shrink:0">2026.10.30</span></a>
-        <a href="#" class="row-link"><span style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">2025년도 결산 및 기부금 활용실적 공개</span><span style="font-size:14px;color:#6f6660;flex-shrink:0">2026.04.28</span></a>
-        <a href="#" class="row-link"><span style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">성탄·신정 연휴 사무실 휴무 안내</span><span style="font-size:14px;color:#6f6660;flex-shrink:0">2026.12.05</span></a>
+        <a href="#news" class="row-link"><span>상담실 운영시간 변경 안내 (예시)</span><span>2027.02.01</span></a>
+        <a href="#news" class="row-link"><span>2027년 2월 홈페이지 개편 안내 (예시)</span><span>2027.02.01</span></a>
+        <a href="#news" class="row-link"><span>설 연휴 사무실 휴무 안내 (예시)</span><span>2027.01.28</span></a>
+        <a href="#news" class="row-link"><span>2026년도 사업보고 및 결산 공시 (예시)</span><span>2027.01.15</span></a>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:20px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1f1b18;padding-bottom:14px">
-        <h2 style="margin:0;font-size:22px;font-weight:700">활동 소식</h2>
-        <a href="#" style="font-size:14px;color:#5a524c">더보기 +</a>
-      </div>
+      <div class="sec-head"><h2>현장 이야기</h2><a href="#news" style="font-size:14px;color:#5a524c">더보기 +</a></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:10px"><span>활동 사진</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">세계 에이즈의 날 레드리본 캠페인</span><span style="font-size:13px;color:#6f6660">2026.12.01</span></a>
-        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:10px"><span>활동 사진</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">교정시설 감염인에게 책을 보냈습니다</span><span style="font-size:13px;color:#6f6660">2026.11.12</span></a>
-        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:10px"><span>활동 사진</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">감염인 가족과 함께한 가을 피정</span><span style="font-size:13px;color:#6f6660">2026.10.20</span></a>
-        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#f1ebe4 0 12px,#ebe3da 12px 24px);padding:10px"><span>활동 사진</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">신규 자원봉사자 교육</span><span style="font-size:13px;color:#6f6660">2026.09.27</span></a>
+        <a href="#news" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;padding:10px"><span>활동 그림</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">세계 에이즈의 날 캠페인 (예시)</span><span style="font-size:13px;color:#6f6660">2026.12.01</span></a>
+        <a href="#news" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;padding:10px"><span>활동 그림</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">12월 월례모임과 위령미사 (예시)</span><span style="font-size:13px;color:#6f6660">2026.12.10</span></a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ───────── 서브페이지 공통 머리 ───────── -->
-<section data-page="about programs contact" style="background:#f1ebe4;border-bottom:1px solid #e8e2db">
+<!-- ═════════ 서브페이지 공통 머리 ═════════ -->
+<section data-page="about programs hiv contact news" style="background:#f1ebe4;border-bottom:1px solid #e8e2db">
   <div class="wrap" style="padding-top:clamp(40px,5cqi,72px);padding-bottom:clamp(40px,5cqi,72px);display:flex;flex-direction:column;gap:12px">
     <span style="font-size:13px;color:#6f6660"><a href="#home" style="color:inherit">홈</a> › <span id="crumb"></span></span>
     <h1 id="subTitle" class="serif" style="margin:0;font-size:clamp(30px,3.6cqi,46px);font-weight:700"></h1>
-    <p id="subDesc" style="margin:0;font-size:17px;line-height:1.7;color:#5a524c;max-width:620px"></p>
+    <p id="subDesc" style="margin:0;font-size:17px;line-height:1.7;color:#5a524c;max-width:640px"></p>
   </div>
 </section>
 
-<!-- ───────── 소개 ───────── -->
+<!-- ═════════ 단체 소개 ═════════ -->
 <div data-page="about">
-  <section class="wrap" style="padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5cqi,72px)">
+  <section class="wrap pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5cqi,72px)">
     <div style="display:flex;flex-direction:column;gap:16px">
-      <span class="eyebrow">미션</span>
-      <h2 class="serif" style="margin:0;font-size:clamp(26px,3cqi,36px);line-height:1.45;font-weight:700">HIV 감염인이 존엄한 한 사람으로 살아가도록</h2>
+      <span class="eyebrow">미션과 영성</span>
+      <h2 class="h2" style="font-size:clamp(26px,3cqi,36px)">질병과 사회적 편견에서 벗어나 인간다운 삶을 영위하도록</h2>
     </div>
-    <div style="display:flex;flex-direction:column;gap:18px;font-size:17px;line-height:1.85;color:#3d3632">
-      <p style="margin:0">사단법인 한국가톨릭레드리본은 가톨릭 정신을 바탕으로 HIV 감염인과 그 가족이 차별과 편견 없이 치료받고 생활할 수 있도록 돕는 비영리법인입니다.</p>
-      <p style="margin:0">노숙·무연고, 교정시설, 외국인, 임산부 감염인처럼 도움이 닿기 어려운 이들을 먼저 찾아가 의료비와 생활을 지원하고, 다시 공동체 안에 설 수 있도록 함께합니다.</p>
-      <div style="display:flex;gap:16px;align-items:center;padding:20px;background:#fff;border:1px solid #ede7e0;border-radius:14px">
-        <div style="width:48px;height:48px;border-radius:50%;background:#b3122a;flex-shrink:0" aria-hidden="true"></div>
-        <span style="font-size:15px;line-height:1.7;color:#5a524c">레드리본은 HIV 감염인과 환자, 그 가족에 대한 관심과 연대를 뜻하는 국제적 상징입니다.</span>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="lead">한국가톨릭레드리본은 HIV 감염인과 AIDS 환자가 질병과 사회적 편견에서 벗어나 인간다운 삶을 영위하도록 지원하는 가톨릭 사회복지단체입니다.</p>
+      <p class="lead">심리상담, 생활·반찬 지원, 쉼터·요양시설 연계, 의료비 지원, 인식개선 캠페인, 월례모임과 위령미사를 통해 감염인의 곁에서 동행합니다.</p>
+      <div class="box" style="display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;line-height:1.7">
+        <b>단체명</b><span>사단법인 한국가톨릭레드리본 (KOREA CATHOLIC REDRIBBON · KCR)</span>
+        <b>대표</b><span>박수환 신부</span>
       </div>
     </div>
   </section>
-  <section style="background:#fff;border-top:1px solid #ede7e0;border-bottom:1px solid #ede7e0">
-    <div style="max-width:880px;margin:0 auto;padding:clamp(56px,7cqi,96px) clamp(20px,3cqi,32px);display:flex;flex-direction:column;gap:32px">
-      <h2 class="serif" style="margin:0;font-size:clamp(26px,3cqi,34px);font-weight:700">연혁</h2>
-      <div style="display:flex;flex-direction:column">
-        <div style="display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-top:1px solid #ede7e0"><span style="font-size:18px;font-weight:700;color:#b3122a;font-variant-numeric:tabular-nums">20XX</span><span style="font-size:16px;line-height:1.7">사단법인 한국가톨릭레드리본 설립 (현재 홈페이지 연혁 반영 필요)</span></div>
-        <div style="display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-top:1px solid #ede7e0"><span style="font-size:18px;font-weight:700;color:#b3122a;font-variant-numeric:tabular-nums">2010</span><span style="font-size:16px;line-height:1.7">질병관리본부 「취약계층 HIV 감염인 지원사업」 수행 시작</span></div>
-        <div style="display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-top:1px solid #ede7e0"><span style="font-size:18px;font-weight:700;color:#b3122a;font-variant-numeric:tabular-nums">2026</span><span style="font-size:16px;line-height:1.7">질병관리청 「취약계층 HIV 감염인 지원사업」 계속 수행</span></div>
+
+  <section class="white">
+    <div style="max-width:880px;margin:0 auto;padding:clamp(56px,7cqi,96px) clamp(20px,3cqi,32px);display:flex;flex-direction:column;gap:28px">
+      <h2 class="h3" style="font-size:clamp(26px,3cqi,34px)">연혁</h2>
+      <div class="timeline">
+        <div><b>1995</b><span>한국가톨릭에이즈협의회로 출발</span></div>
+        <div><b>2007.06</b><span>주교회의 사회복지위원회 전국복지단체 공식 인준, ‘한국가톨릭레드리본’으로 이름 변경</span></div>
+        <div><b>2009</b><span>사단법인 설립 인준</span></div>
+        <div><b>2009</b><span>질병관리청 지원사업(취약계층HIV감염인지원사업) 시작</span></div>
+        <div><b>2011</b><span>(재)바보의나눔 지원사업(HIV감염인지원사업) 시작</span></div>
+        <div><b>2011.12</b><span>성매개감염병 예방관리사업 우수단체 표창</span></div>
+        <div><b>2013.12</b><span>제30회 가톨릭대상 특별상 수상</span></div>
+        <div><b>2016.12</b><span>국가 에이즈 및 성매매감염병 예방, 관리사업 보건복지부장관 상 수상</span></div>
+        <div><b>2019.03</b><span>노숙인 대상 홍보사업 시작</span></div>
+        <div><b>20xx</b><span>(주)유한양행 HIV감염인 의료비지원사업 시작 <span class="todo">연도 입력 필요</span></span></div>
+        <div><b>2026</b><span>(주)길리어드사이언스코리아 HIV감염인 의료비지원사업, 미등록외국인 PrEP지원사업 시작</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap pad" style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span class="eyebrow">조직</span>
+      <h2 class="h3" style="font-size:clamp(26px,3cqi,34px)">조직 구성</h2>
+    </div>
+    <div class="org">
+      <div><b>법인 운영</b><span>대의원총회, 대표이사, 이사회, 상임이사, 운영위원회, 사무국</span></div>
+      <div><b>사무국 국고 사업<br><small style="font-weight:500;color:#6f6660">취약계층 지원 · 노숙인 등</small></b><span>주거 지원, 생필품 지원, 의류 지원, 교통비 지원, 행정 지원, 개별 심층상담, 전화 심리상담</span></div>
+      <div><b>사무국 국고 사업<br><small style="font-weight:500;color:#6f6660">취약계층 지원 · 교정시설</small></b><span>서신 교환, 도서 지원, 접견 상담, 영치물 지원</span></div>
+      <div><b>사무국 국고 외 사업</b><span>긴급의료 지원, 입원물품 지원, 자활 지원, 재가복지 반찬 지원, 야외행사, 월례모임, 추모행사</span></div>
+      <div><b>쉼터 <small style="font-weight:500;color:#6f6660">(운영위원회)</small></b><span>서울 새빛공동체, 인천 희망나눔쉼터, 음성 사랑공동체</span></div>
+      <div><b>센터 <small style="font-weight:500;color:#6f6660">(운영위원회)</small></b><span>대구 섬김재가복지센터</span></div>
+    </div>
+    <span class="todo" style="align-self:flex-start">확인 필요: 이사·임원 명단 공개 여부, 쉼터·센터 이름 공개 여부</span>
+  </section>
+
+  <section class="white">
+    <div class="wrap pad" style="display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span class="eyebrow">연대</span>
+        <h2 class="h3" style="font-size:clamp(26px,3cqi,34px)">함께하는 기관</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:40px 56px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0 0 6px;font-size:18px;font-weight:700">한국가톨릭레드리본 후원·협력기관</h3>
+          <ul class="links">
+            <li><b>재단법인 바보의나눔</b> — 고 김수환 추기경의 나눔 정신을 이어받아 2010년 설립된 모금·배분 재단<br><a href="https://www.babo.or.kr" target="_blank" rel="noopener">www.babo.or.kr</a></li>
+            <li><b>길리어드 사이언스 코리아</b> — HIV, 바이러스성 간염 등 분야의 치료제를 개발·공급하는 생명과학 기업<br><a href="https://www.gilead.com/ko-kr" target="_blank" rel="noopener">www.gilead.com/ko-kr</a></li>
+            <li><b>경동제약</b> — 1976년 설립된 전문의약품 제약회사<br><a href="https://www.kdpharma.co.kr" target="_blank" rel="noopener">www.kdpharma.co.kr</a></li>
+            <li><b>사회복지법인 김남호복지재단</b> — 고 김남호 박사의 인술 정신을 계승하고자 1995년 설립된 사회복지법인</li>
+            <li><b>사회복지법인 환주복지재단</b> — 어려운 가정과 지역사회 복지를 지원하기 위해 2007년 설립된 사회복지법인</li>
+            <li><b>한국천주교주교회의 사회복지위원회(한국 카리타스)</b> — 한국 천주교회의 사회복지 활동을 이끄는 주교회의 산하 위원회<br><a href="https://www.caritas.or.kr" target="_blank" rel="noopener">www.caritas.or.kr</a></li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0 0 6px;font-size:18px;font-weight:700">HIV/AIDS 감염인을 지지·후원하는 민간단체</h3>
+            <ul class="links">
+              <li><b>대한에이즈예방협회</b> — 에이즈의 예방과 감염인 및 환자의 권익을 옹호하고 복지를 증진해 국민 보건 향상에 기여합니다.<br><a href="http://www.aids.or.kr" target="_blank" rel="noopener">www.aids.or.kr</a></li>
+              <li><b>한국에이즈퇴치연맹</b> — 에이즈 예방을 위한 상담, 홍보, 교육, 조사연구, 국제협력 사업을 합니다.<br><a href="http://www.kaids.or.kr" target="_blank" rel="noopener">www.kaids.or.kr</a></li>
+              <li><b>한국에이즈예방재단</b> — 국내외 에이즈 예방과 퇴치, 감염인 복지 증진에 힘씁니다.<br><a href="http://www.kfap.or.kr" target="_blank" rel="noopener">www.kfap.or.kr</a></li>
+              <li><b>구세군보건사업부</b> — 에이즈 예방교육 등의 활동을 합니다.<br><a href="http://www.aidscare.or.kr" target="_blank" rel="noopener">www.aidscare.or.kr</a></li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0 0 6px;font-size:18px;font-weight:700">자조 단체</h3>
+            <ul class="links">
+              <li><b>KNP+ 한국 HIV/AIDS감염인연합회</b> — 감염인 자조모임과 개인의 참여로 운영되며, 감염인의 삶의 질 향상, 진료·치료 환경 개선, 인권 증진과 사회적 차별 해소를 위해 활동합니다.<br><a href="http://knpplus.org" target="_blank" rel="noopener">knpplus.org</a></li>
+              <li><b>나누리+</b> — 보건의료단체, 감염인 당사자, 성소수자 인권단체들이 연합해 만든 HIV/AIDS 인권운동단체입니다.<br><a href="http://aidsmove.org" target="_blank" rel="noopener">aidsmove.org</a></li>
+              <li><b>러브포원</b> — 감염인의 인권 회복과 복지 향상을 돕고, 비감염인에게 정확한 정보를 알려 편견과 차별을 해소합니다.<br><a href="http://love4one.com" target="_blank" rel="noopener">love4one.com</a></li>
+            </ul>
+            <span class="todo" style="align-self:flex-start;margin-top:6px">확인 필요: http 주소가 지금도 열리는지 확인 후 https로 교체</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding:22px 24px;border-radius:14px;background:#faf8f5;border:1px solid #ede7e0;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-size:16px;font-weight:700">공익위반사항 관리·감독기관 <small style="font-weight:500;color:#6f6660">(법인세법 시행령 제39조 제1항에 따라 안내)</small></h3>
+        <div style="display:flex;gap:10px 24px;flex-wrap:wrap;font-size:15px">
+          <a href="https://www.clean.go.kr/index.es?sid=a1" target="_blank" rel="noopener">국민권익위원회</a>
+          <a href="http://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스</a>
+          <a href="https://www.kdca.go.kr/" target="_blank" rel="noopener">질병관리청</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pad" id="location" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,4cqi,56px);align-items:center">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">오시는 길</span>
+      <h2 class="h3" style="font-size:clamp(26px,3cqi,34px)">서울시 중구 퇴계로 36</h2>
+      <dl class="dl" style="margin:0">
+        <dt>지하철</dt><dd>서울역 8번출구 도보 5분<br>회현역 4번출구 도보 3분</dd>
+        <dt>방문 상담</dt><dd>반드시 전화로 먼저 예약해 주세요.<br><a href="tel:027532037">02-753-2037</a>, <a href="tel:027532038">2038</a></dd>
+        <dt>사무실 운영</dt><dd>평일 10:00–11:30, 12:30–17:00</dd>
+      </dl>
+    </div>
+    <div class="ph" style="aspect-ratio:16/10;border-radius:16px;padding:14px"><span style="font-size:12px">지도 자리</span></div>
   </section>
 </div>
 
-<!-- ───────── 주요사업 ───────── -->
+<!-- ═════════ 주요 사업 ═════════ -->
 <div data-page="programs">
-  <section class="wrap" style="padding-top:clamp(48px,6cqi,88px);padding-bottom:clamp(48px,6cqi,88px);display:flex;flex-direction:column;gap:clamp(48px,6cqi,80px)" id="programList"></section>
-  <section style="background:#fff;border-top:1px solid #ede7e0">
-    <div class="wrap" style="padding-top:clamp(56px,7cqi,88px);padding-bottom:clamp(56px,7cqi,88px);display:flex;flex-direction:column;gap:32px">
-      <h2 class="serif" style="margin:0;font-size:clamp(24px,2.8cqi,32px);font-weight:700">지원 받는 절차</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px" id="stepList"></div>
+  <section class="wrap" style="padding-top:clamp(48px,6cqi,88px);padding-bottom:clamp(48px,6cqi,88px);display:flex;flex-direction:column;gap:clamp(56px,7cqi,96px)">
+
+    <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4cqi,56px);align-items:start">
+      <div class="ph" style="aspect-ratio:3/2;border-radius:18px;padding:14px"><span style="font-size:12px">그림 — 상담·생활 지원</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="eyebrow">01</span>
+        <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px)">상담·생활 지원</h2>
+        <p class="lead">감염인이 혼자 짊어지기 어려운 마음의 짐을 함께 나눕니다. 전문 상담과 생활·반찬 지원으로 일상의 안정을 되찾도록 돕습니다.</p>
+        <dl class="dl" style="margin:0;padding-top:16px;border-top:1px solid #e8e2db">
+          <dt>지원 대상</dt><dd>경제적·심리사회적 어려움을 겪고 있는 취약계층 HIV 감염인(노숙 및 무연고, 임산부, 외국인, 교정시설 입·출소 감염인)</dd>
+          <dt>생활안정 지원</dt><dd>주거비, 교통비, 행정비, 의류, 생필품 지원</dd>
+          <dt>정서안정 지원</dt><dd>대면 상담, 전화 상담</dd>
+          <dt>외부 자원 연계</dt><dd>재가복지 반찬 지원, 의료비 지원, 쉼터 연계</dd>
+          <dt>교정시설 감염인 지원</dt><dd>도서 구입비와 영치물 지원, 서신 교환, 접견 상담</dd>
+          <dt>신청 방법</dt><dd>전화(<a href="tel:027532037">02-753-2037</a>, <a href="tel:027532038">2038</a>)로 상담을 예약한 뒤, 상담을 거쳐 필요한 지원을 함께 정합니다.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4cqi,56px);align-items:start">
+      <div class="ph" style="aspect-ratio:3/2;border-radius:18px;padding:14px"><span style="font-size:12px">그림 — 쉼터·요양 연계</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="eyebrow">02</span>
+        <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px)">쉼터·요양 연계</h2>
+        <p class="lead">머물 곳이 필요하거나 회복의 시간이 필요한 분께 쉼터와 요양·재활시설을 연결해 드립니다. 상담을 거쳐 필요한 분께 쉼터와 요양시설을 연계합니다.</p>
+        <span class="todo" style="align-self:flex-start">입력 필요: 연계하는 쉼터·요양시설 범위</span>
+      </div>
+    </article>
+
+    <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4cqi,56px);align-items:start">
+      <div class="ph" style="aspect-ratio:3/2;border-radius:18px;padding:14px"><span style="font-size:12px">그림 — 의료비 지원</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="eyebrow">03</span>
+        <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px)">의료비 지원</h2>
+        <p class="lead">치료가 끊기지 않도록 HIV 감염인의 의료비를 지원하고, 필요한 의료기관을 연결합니다. 질병관리청 취약계층 감염인 지원사업, (주)유한양행 HIV감염인 의료비지원사업, (주)길리어드사이언스코리아 HIV감염인 의료비지원사업으로 운영합니다.</p>
+        <p class="lead">미등록 외국인에게는 HIV 노출 전 예방요법(PrEP)을 지원합니다.</p>
+        <span class="todo" style="align-self:flex-start">입력 필요: 지원 범위, 신청 서류</span>
+      </div>
+    </article>
+
+    <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4cqi,56px);align-items:start">
+      <div class="ph" style="aspect-ratio:3/2;border-radius:18px;padding:14px"><span style="font-size:12px">그림 — 인식개선·연대</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="eyebrow">04</span>
+        <h2 class="h3" style="font-size:clamp(24px,2.6cqi,32px)">인식개선·연대</h2>
+        <p class="lead">HIV/AIDS에 대한 올바른 정보를 알리는 캠페인과 노숙인 대상 예방 홍보를 펼치고, 월례모임과 위령미사로 감염인과 가족, 봉사자가 함께하는 공동체를 이어 갑니다.</p>
+        <span class="todo" style="align-self:flex-start">입력 필요: 월례모임·위령미사 정기 일정</span>
+      </div>
+    </article>
+
+    <p style="margin:0;font-size:13px;line-height:1.7;color:#6f6660">※ 사업 내용 출처: 질병관리청 HIV/AIDS 복지지원 안내 중 ‘취약계층 감염인 지원사업’(수행기관 한국가톨릭레드리본)</p>
+  </section>
+</div>
+
+<!-- ═════════ HIV/AIDS 바로알기 ═════════ -->
+<div data-page="hiv">
+  <section style="max-width:880px;margin:0 auto;padding:clamp(48px,6cqi,88px) clamp(20px,3cqi,32px);display:flex;flex-direction:column;gap:24px">
+    <span class="todo" style="align-self:flex-start">확인 필요: 게시 전 질병관리청 자료와 대조하고 출처 링크를 붙입니다.</span>
+    <div id="faqList"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.7;color:#5a524c;padding-top:8px">
+      <span>의학 정보 출처: 질병관리청 <span class="todo">링크 입력 필요</span></span>
+      <span>관련 법령·의료기관 안내: <span class="todo">입력 필요</span></span>
     </div>
   </section>
 </div>
 
-<!-- ───────── 상담·문의 ───────── -->
+<!-- ═════════ 상담·지원 안내 ═════════ -->
 <div data-page="contact">
   <section class="wrap" style="padding-top:clamp(48px,6cqi,88px);padding-bottom:clamp(48px,6cqi,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5cqi,64px);align-items:start">
     <div style="display:flex;flex-direction:column;gap:16px">
       <div style="padding:28px;border-radius:16px;background:#1f1b18;color:#faf8f5;display:flex;flex-direction:column;gap:8px">
-        <span style="font-size:14px;color:#c9c1b9">전화 상담</span>
-        <span style="font-size:30px;font-weight:700;letter-spacing:-0.01em">02-753-2037~8</span>
-        <span style="font-size:14px;color:#c9c1b9">평일 09:00–18:00 · 운영시간 확인 필요</span>
+        <span style="font-size:14px;color:#c9c1b9">전화 상담 · 예약</span>
+        <a href="tel:027532037" style="font-size:30px;font-weight:700;letter-spacing:-0.01em;color:#faf8f5">02-753-2037, 2038</a>
+        <span style="font-size:14px;color:#c9c1b9">전화 응대 평일 09:00–18:00</span>
       </div>
-      <div style="padding:24px;border-radius:16px;background:#fff;border:1px solid #ede7e0;display:flex;flex-direction:column;gap:10px">
-        <span style="font-size:17px;font-weight:700">비밀이 보장됩니다</span>
-        <span style="font-size:15px;line-height:1.75;color:#5a524c">상담 내용과 신원은 외부에 공개되지 않습니다. 실명이 아니어도 상담하실 수 있습니다.</span>
+      <div class="box" style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:17px;font-weight:700">상담실 운영</span>
+        <span style="font-size:15px;line-height:1.75;color:#5a524c">수요일 16:00–20:30, 목요일 13:00–18:00<br>국·공휴일 제외, 사전 전화 예약제</span>
       </div>
-      <div style="display:flex;flex-direction:column;padding-top:12px">
-        <span style="font-size:18px;font-weight:700;padding-bottom:8px">자주 묻는 질문</span>
-        <div id="faqList"></div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;padding-top:12px">
+        <h2 style="margin:0;font-size:20px;font-weight:700">지원 대상과 절차</h2>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:#fff;border:1px solid #ede7e0"><span style="width:32px;height:32px;border-radius:50%;background:#b3122a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">1</span><span style="font-size:15px;line-height:1.6">전화(02-753-2037, 2038)로 상담을 예약합니다.</span></li>
+          <li style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:#fff;border:1px solid #ede7e0"><span style="width:32px;height:32px;border-radius:50%;background:#b3122a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">2</span><span style="font-size:15px;line-height:1.6">예약한 시간에 상담실에서 상담합니다.</span></li>
+          <li style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:#fff;border:1px solid #ede7e0"><span style="width:32px;height:32px;border-radius:50%;background:#b3122a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">3</span><span style="font-size:15px;line-height:1.6">필요한 지원을 함께 정하고 연계합니다.</span></li>
+        </ol>
+        <p style="margin:0;font-size:15px;line-height:1.75;color:#5a524c">주요 지원 대상은 취약계층 HIV 감염인(노숙 및 무연고, 임산부, 외국인, 교정시설 입·출소 감염인)입니다. 그 밖의 경우도 전화로 먼저 문의해 주세요. <span class="todo">확인 필요</span></p>
       </div>
     </div>
+
     <div style="background:#fff;border:1px solid #ede7e0;border-radius:18px;padding:clamp(22px,3cqi,36px);display:flex;flex-direction:column;gap:20px">
       <form id="form" style="display:flex;flex-direction:column;gap:20px">
-        <h2 style="margin:0;font-size:22px;font-weight:700">온라인 비밀 상담</h2>
+        <h2 style="margin:0;font-size:22px;font-weight:700">비공개 온라인 상담 신청</h2>
+        <p style="margin:0;font-size:14px;line-height:1.75;color:#5a524c;padding:14px 16px;background:#faf8f5;border-radius:10px">남겨 주신 내용은 상담 담당자만 볼 수 있습니다. 실명 대신 별칭을 써도 괜찮습니다. 진료 기록이나 검사 결과 같은 민감한 정보는 적지 말아 주세요. 상담에 필요한 내용은 전화나 대면 상담에서 나누겠습니다.</p>
+        <label class="field"><span>별칭 <span style="color:#b3122a">(필수)</span></span><input required placeholder="실명이 아니어도 괜찮아요"></label>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:14px;font-weight:700" id="ctypeLabel">상담 분야</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-labelledby="ctypeLabel" id="ctypeList"></div>
+          <span style="font-size:14px;font-weight:700" id="cwayLabel">연락받을 방법</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-labelledby="cwayLabel">
+            <button type="button" class="chip" data-way="phone" aria-pressed="true">전화</button>
+            <button type="button" class="chip" data-way="email" aria-pressed="false">이메일</button>
+          </div>
+          <input id="cway" aria-labelledby="cwayLabel" placeholder="전화번호" style="font:inherit;font-size:16px;padding:14px;border:1px solid #d9d1c8;border-radius:10px;background:#faf8f5;color:#1f1b18">
         </div>
-        <label class="field">이름 (가명 가능)<input placeholder="불리고 싶은 이름"></label>
-        <label class="field">회신받을 연락처<input placeholder="전화번호 또는 이메일"></label>
-        <label class="field">상담 내용<textarea rows="5" placeholder="편하게 적어 주세요." style="resize:vertical"></textarea></label>
-        <label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#4d4540"><input type="checkbox">개인정보 수집·이용에 동의합니다</label>
+        <label class="field">상담하고 싶은 내용<textarea rows="5" placeholder="편하게 적어 주세요." style="resize:vertical"></textarea></label>
+        <label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#4d4540"><input type="checkbox" required>개인정보 수집·이용에 동의합니다 <span style="color:#b3122a;font-weight:700">(필수)</span></label>
         <button type="submit" class="btn-red" style="padding:16px;border-radius:10px;font-size:17px">상담 신청하기</button>
+        <p style="margin:0;font-size:13px;color:#6f6660">상담 신청은 공개 게시판을 쓰지 않습니다.</p>
       </form>
       <div id="sent" hidden style="padding:40px 8px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
         <div style="width:56px;height:56px;border-radius:50%;background:#b3122a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700" aria-hidden="true">✓</div>
         <span class="serif" style="font-size:24px;font-weight:700">상담 신청이 접수되었습니다</span>
-        <span style="font-size:15px;line-height:1.7;color:#5a524c">담당 사회복지사가 남겨 주신 연락처로<br>조심스럽게 연락드리겠습니다.</span>
-        <button id="reset" style="margin-top:8px;background:transparent;border:1px solid #1f1b18;padding:12px 22px;border-radius:999px;font-weight:600;cursor:pointer;color:#1f1b18">다시 작성하기</button>
+        <span style="font-size:15px;line-height:1.7;color:#5a524c">상담 담당자가 남겨 주신 연락처로<br>조심스럽게 연락드리겠습니다.</span>
+        <button id="reset" class="btn-line" style="margin-top:8px;padding:12px 22px;border-radius:999px;font-weight:600">다시 작성하기</button>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ───────── 상담 띠 (상담 페이지 제외) ───────── -->
-<section data-page="home about programs" style="background:#1f1b18;color:#faf8f5">
+<!-- ═════════ 소식·투명경영 ═════════ -->
+<div data-page="news">
+  <section class="wrap" style="padding-top:clamp(48px,6cqi,88px);padding-bottom:clamp(48px,6cqi,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 56px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="sec-head"><h2>공지사항</h2></div>
+      <p style="margin:0 0 4px;font-size:14px;color:#6f6660">단체 안내, 운영 변경 사항</p>
+      <a href="#" class="row-link"><span>상담실 운영시간 변경 안내 (예시)</span><span>2027.02.01</span></a>
+      <a href="#" class="row-link"><span>2027년 2월 홈페이지 개편 안내 (예시)</span><span>2027.02.01</span></a>
+      <a href="#" class="row-link"><span>설 연휴 사무실 휴무 안내 (예시)</span><span>2027.01.28</span></a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="sec-head"><h2>월례모임·위령미사</h2></div>
+      <p style="margin:0 0 4px;font-size:14px;color:#6f6660">일정 안내와 후기</p>
+      <a href="#" class="row-link"><span>2월 월례모임 안내 (예시)</span><span>2027.02.03</span></a>
+      <a href="#" class="row-link"><span>12월 위령미사 후기 (예시)</span><span>2026.12.10</span></a>
+      <a href="#" class="row-link"><span>11월 위령미사 안내 (예시)</span><span>2026.11.02</span></a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="sec-head"><h2>현장 이야기</h2></div>
+      <p style="margin:0 0 4px;font-size:14px;color:#6f6660">활동 소식 (얼굴이 드러나지 않는 사진이나 그림 사용)</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:6px">
+        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;padding:10px"><span>활동 그림</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">세계 에이즈의 날 캠페인 (예시)</span><span style="font-size:13px;color:#6f6660">2026.12.01</span></a>
+        <a href="#" class="plain" style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="aspect-ratio:4/3;border-radius:10px;padding:10px"><span>활동 그림</span></div><span style="font-size:15px;font-weight:600;line-height:1.5">노숙인 대상 예방 홍보 (예시)</span><span style="font-size:13px;color:#6f6660">2026.11.20</span></a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="sec-head"><h2>사업보고·공시</h2></div>
+      <p style="margin:0 0 4px;font-size:14px;color:#6f6660">단체의 사업과 결산 내용은 매년 사업보고와 공시로 공개합니다.</p>
+      <a href="#" class="row-link"><span>연간 사업보고서</span><span><span class="todo">파일 연결 필요</span></span></a>
+      <a href="#" class="row-link"><span>기부금 모금액 및 활용실적</span><span><span class="todo">파일 연결 필요</span></span></a>
+      <a href="#" class="row-link"><span>결산서류</span><span><span class="todo">파일 연결 필요</span></span></a>
+      <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener" class="row-link"><span>국세청 공익법인 공시 바로가기</span><span>↗</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════ 상담 안내 띠 (상담 페이지 제외) ═════════ -->
+<section data-page="home about programs hiv news" style="background:#1f1b18;color:#faf8f5">
   <div class="wrap" style="padding-top:clamp(56px,6cqi,80px);padding-bottom:clamp(56px,6cqi,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center">
     <div style="display:flex;flex-direction:column;gap:14px">
-      <span style="font-size:14px;font-weight:700;color:#f0a0aa">상담 · 문의</span>
-      <h2 class="serif" style="margin:0;font-size:clamp(24px,2.8cqi,34px);line-height:1.4;font-weight:700">혼자 감당하지 않으셔도 됩니다</h2>
-      <p style="margin:0;font-size:16px;line-height:1.75;color:#c9c1b9">HIV 감염인과 가족 누구나 상담하실 수 있습니다. 상담 내용과 신원은 비밀로 보장됩니다.</p>
+      <span style="font-size:14px;font-weight:700;color:#f0a0aa">상담 안내</span>
+      <h2 class="serif" style="margin:0;font-size:clamp(24px,2.8cqi,34px);line-height:1.4;font-weight:700">혼자 고민하지 마세요.<br>비공개 상담을 예약하세요.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.75;color:#c9c1b9">상담실은 수요일 16:00–20:30, 목요일 13:00–18:00에 엽니다. 국·공휴일 제외, 전화로 먼저 예약해 주세요.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
-      <a href="tel:027532037" class="contact-card"><span style="font-size:14px;color:#a8a098">전화 상담</span><span style="font-size:24px;font-weight:700">02-753-2037~8</span></a>
-      <a href="#contact" class="contact-card"><span style="font-size:14px;color:#a8a098">온라인 상담</span><span style="font-size:20px;font-weight:700">비밀 상담 신청 →</span></a>
+      <a href="tel:027532037" class="contact-card"><span style="font-size:14px;color:#a8a098">전화 예약</span><span style="font-size:24px;font-weight:700">02-753-2037</span></a>
+      <a href="#contact" class="contact-card"><span style="font-size:14px;color:#a8a098">온라인 상담</span><span style="font-size:20px;font-weight:700">비공개 상담 신청 →</span></a>
     </div>
   </div>
 </section>
 
-<!-- ───────── 함께하는 기관 (메인·소개) ───────── -->
-<section data-page="home about" class="wrap" style="padding-top:clamp(48px,5cqi,64px);padding-bottom:clamp(48px,5cqi,64px);display:flex;flex-direction:column;gap:24px">
-  <span style="font-size:15px;font-weight:700;color:#5a524c">함께하는 기관</span>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px">
-    <div class="partner">협력기관 로고</div><div class="partner">협력기관 로고</div><div class="partner">협력기관 로고</div>
-    <div class="partner">협력기관 로고</div><div class="partner">협력기관 로고</div><div class="partner">협력기관 로고</div>
+<!-- ═════════ 함께하는 기관 (메인) ═════════ -->
+<section data-page="home" class="wrap" style="padding-top:clamp(48px,5cqi,64px);padding-bottom:clamp(48px,5cqi,64px);display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+    <span style="font-size:15px;font-weight:700;color:#5a524c">함께하는 기관</span>
+    <a href="#about" style="font-size:14px;font-weight:600">전체 보기 →</a>
   </div>
-  <style>.partner{height:64px;border:1px solid #e8e2db;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#6f6660}</style>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px">
+    <div class="partner">재단법인 바보의나눔</div>
+    <div class="partner">길리어드 사이언스 코리아</div>
+    <div class="partner">경동제약</div>
+    <div class="partner">김남호복지재단</div>
+    <div class="partner">환주복지재단</div>
+    <div class="partner">한국 카리타스</div>
+  </div>
 </section>
 
 </main>
 
 <footer style="border-top:1px solid #e8e2db;background:#f1ebe4">
-  <div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.8;color:#5a524c">
+  <div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.8;color:#5a524c">
     <div style="display:flex;gap:20px;flex-wrap:wrap;font-weight:600">
-      <a href="#" style="color:#1f1b18">개인정보처리방침</a><a href="#" style="color:#1f1b18">이용약관</a><a href="#" style="color:#1f1b18">기부금 공개</a><a href="#" style="color:#1f1b18">오시는 길</a>
+      <a href="#" style="color:#1f1b18">개인정보처리방침</a><a href="#" style="color:#1f1b18">이용약관</a>
     </div>
-    <span>사단법인 한국가톨릭레드리본 · 전화 02-753-2037~8 · 주소 [입력 필요] · 고유번호 [입력 필요]</span>
-    <span>후원계좌 [은행 · 계좌번호 · 예금주 입력 필요]</span>
-    <span style="color:#6f6660">© 한국가톨릭레드리본. All rights reserved.</span>
+    <span>사단법인 한국가톨릭레드리본 | 대표 박수환 신부 | 고유번호 201-82-61682</span>
+    <span>서울시 중구 퇴계로 36 | 전화 02-753-2037, 2038 | <a href="mailto:redribbon@redribbon.kr" style="color:inherit">redribbon@redribbon.kr</a></span>
+    <span style="color:#6f6660">© 2027 KOREA CATHOLIC REDRIBBON</span>
   </div>
 </footer>
 
@@ -348,98 +554,61 @@ a.contact-card:hover{border-color:#f0a0aa;text-decoration:none;color:#faf8f5}
 
 <script>
 (function () {
-  var pages = { home: '메인', about: '소개', programs: '주요사업', contact: '상담·문의' };
-  var subs = {
-    about: 'HIV 감염인과 그 가족의 곁을 지키는 가톨릭 비영리법인입니다.',
-    programs: '복지의 사각지대에 놓인 감염인을 먼저 찾아가 치료와 생활을 함께 돌봅니다.',
-    contact: '감염인 본인, 가족, 지인 누구나 상담하실 수 있습니다.'
+  var pages = {
+    home: { name: '메인' },
+    about: { name: '단체 소개', desc: 'HIV 감염인과 AIDS 환자의 곁을 지키는 가톨릭 사회복지단체입니다.' },
+    programs: { name: '주요 사업', desc: '감염인의 일상 회복을 위해 네 가지 길로 동행합니다.' },
+    hiv: { name: 'HIV/AIDS 바로알기', desc: '정확히 알면, 편견은 줄어듭니다. 의학적으로 확인된 사실을 알립니다.' },
+    contact: { name: '상담·지원 안내', desc: '비밀이 보장되는 상담 — 실명 대신 별칭으로도 신청할 수 있어요.' },
+    news: { name: '소식·투명경영', desc: '단체 소식과 사업보고·공시를 알립니다.' }
   };
-  var programs = [
-    { no: '01', title: '취약계층 감염인 지원', img: '사업 사진 — 생활 지원', desc: '노숙·무연고, 임산부, 외국인 감염인처럼 도움이 닿기 어려운 이들의 생활과 치료를 지원합니다.', target: '노숙·무연고, 임산부, 외국인 HIV 감염인', support: '생활 물품, 행정 지원(기초생활수급 신청 등), 병원 동행' },
-    { no: '02', title: '의료비 지원', img: '사업 사진 — 병원 동행', desc: '비급여 항목을 포함한 병원비와 입원 물품을 지원해 치료가 중단되지 않도록 돕습니다.', target: '치료비 부담이 있는 취약계층 감염인', support: '비급여 병원비, 의료 보조기, 입원 환자 물품' },
-    { no: '03', title: '교정시설 감염인 지원', img: '사업 사진 — 도서 나눔', desc: '교정시설 안의 감염인에게 편지와 책, 접견 상담으로 안부를 전하고 출소 후의 삶을 준비합니다.', target: '교정시설에 수용 중인 HIV 감염인', support: '서신 상담, 도서 지원, 접견 상담, 출소 후 연계' },
-    { no: '04', title: '쉼터 연계 · 자립 지원', img: '사업 사진 — 쉼터', desc: '머물 곳이 필요한 감염인을 쉼터와 지역 기관에 연계하고 다시 일상을 꾸릴 수 있도록 돕습니다.', target: '주거가 불안정하거나 자립을 준비하는 감염인', support: '쉼터 입소 연계, 주거 마련, 지역 복지기관 연계' }
-  ];
-  var steps = [
-    { n: 1, title: '상담 연락', desc: '전화나 온라인으로 편하게 연락 주세요. 가명도 괜찮습니다.' },
-    { n: 2, title: '상황 확인', desc: '담당 사회복지사가 필요한 지원과 대상 여부를 함께 확인합니다.' },
-    { n: 3, title: '지원 연결', desc: '의료비, 생활 지원, 쉼터 등 필요한 서비스를 연결합니다.' },
-    { n: 4, title: '꾸준한 동행', desc: '지원 이후에도 안부를 묻고 자립까지 함께합니다.' }
-  ];
   var faqs = [
-    { q: '상담하면 신원이 알려지나요?', a: '아니요. 상담 내용과 신원은 법인 외부로 공개되지 않으며, 가명으로도 상담하실 수 있습니다.' },
-    { q: '가족이나 지인도 상담할 수 있나요?', a: '네. 감염인 본인뿐 아니라 가족, 지인, 교정시설·병원 관계자도 상담하실 수 있습니다.' },
-    { q: '의료비 지원은 어떻게 신청하나요?', a: '전화 또는 온라인 상담으로 먼저 연락 주시면 담당 사회복지사가 대상 여부를 확인하고 절차를 안내해 드립니다.' }
+    { q: '일상생활로 전파되나요?', a: '식사, 악수, 포옹, 화장실을 함께 쓰는 것 같은 일상적인 접촉으로는 전파되지 않습니다.' },
+    { q: '치료하면 어떻게 되나요?', a: '꾸준히 치료받으면 건강하게 일상을 이어 갈 수 있습니다. 바이러스가 검출되지 않을 만큼 억제되면 성관계로도 전파되지 않습니다(U=U).' },
+    { q: '검사는 어디서 받나요?', a: '가까운 보건소에서 익명으로 검사받을 수 있습니다. 결과는 본인에게만 안내됩니다.' }
   ];
-  var ctypes = ['의료비·치료', '생활·주거', '교정시설', '가족 상담', '기타'];
   var $ = function (id) { return document.getElementById(id); };
 
-  // 주요사업 목록
-  $('programList').innerHTML = programs.map(function (p) {
-    return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4cqi,56px);align-items:start">' +
-      '<div class="ph" style="aspect-ratio:3/2;border-radius:18px;background:repeating-linear-gradient(135deg,#efe7df 0 14px,#e8ded4 14px 28px);padding:14px"><span style="font-size:12px">' + p.img + '</span></div>' +
-      '<div style="display:flex;flex-direction:column;gap:16px">' +
-        '<span class="eyebrow">' + p.no + '</span>' +
-        '<h2 class="serif" style="margin:0;font-size:clamp(24px,2.6cqi,32px);font-weight:700">' + p.title + '</h2>' +
-        '<p style="margin:0;font-size:17px;line-height:1.8;color:#3d3632">' + p.desc + '</p>' +
-        '<div style="display:grid;grid-template-columns:72px 1fr;gap:12px 16px;padding-top:16px;border-top:1px solid #e8e2db;font-size:15px;line-height:1.7">' +
-          '<span style="font-weight:700">대상</span><span style="color:#4d4540">' + p.target + '</span>' +
-          '<span style="font-weight:700">지원</span><span style="color:#4d4540">' + p.support + '</span>' +
-        '</div></div></div>';
-  }).join('');
-
-  // 지원 절차
-  $('stepList').innerHTML = steps.map(function (s) {
-    return '<div style="padding:24px;border-radius:14px;background:#faf8f5;border:1px solid #ede7e0;display:flex;flex-direction:column;gap:10px">' +
-      '<span style="width:32px;height:32px;border-radius:50%;background:#b3122a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">' + s.n + '</span>' +
-      '<span style="font-size:18px;font-weight:700">' + s.title + '</span>' +
-      '<span style="font-size:15px;line-height:1.7;color:#5a524c">' + s.desc + '</span></div>';
-  }).join('');
-
-  // FAQ 아코디언 (첫 질문 열린 상태로 시작)
-  var openFaq = 0;
+  // HIV/AIDS 바로알기 — 질문과 답 (모두 펼친 상태로 시작)
+  var open = faqs.map(function () { return true; });
   function renderFaq() {
     $('faqList').innerHTML = faqs.map(function (f, i) {
-      var open = openFaq === i;
       return '<div style="border-top:1px solid #e8e2db">' +
-        '<button class="faq-q" data-i="' + i + '" aria-expanded="' + open + '"><span>' + f.q + '</span><span style="color:#b3122a" aria-hidden="true">' + (open ? '−' : '+') + '</span></button>' +
-        (open ? '<p style="margin:0 0 18px;font-size:15px;line-height:1.75;color:#5a524c">' + f.a + '</p>' : '') +
+        '<button class="faq-q" data-i="' + i + '" aria-expanded="' + open[i] + '"><span>Q. ' + f.q + '</span><span style="color:#b3122a" aria-hidden="true">' + (open[i] ? '−' : '+') + '</span></button>' +
+        (open[i] ? '<p style="margin:0 0 22px;font-size:16px;line-height:1.8;color:#3d3632">' + f.a + '</p>' : '') +
         '</div>';
-    }).join('');
+    }).join('') + '<div style="border-top:1px solid #e8e2db"></div>';
   }
   $('faqList').addEventListener('click', function (e) {
     var b = e.target.closest('.faq-q'); if (!b) return;
-    var i = +b.dataset.i; openFaq = openFaq === i ? -1 : i; renderFaq();
+    var i = +b.dataset.i; open[i] = !open[i]; renderFaq();
   });
   renderFaq();
 
-  // 상담 분야 선택
-  var ctype = 0;
-  function renderCtype() {
-    $('ctypeList').innerHTML = ctypes.map(function (l, i) {
-      return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (ctype === i) + '">' + l + '</button>';
-    }).join('');
-  }
-  $('ctypeList').addEventListener('click', function (e) {
-    var b = e.target.closest('.chip'); if (!b) return;
-    ctype = +b.dataset.i; renderCtype();
+  // 연락받을 방법 선택
+  document.querySelectorAll('[data-way]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-way]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var email = b.dataset.way === 'email';
+      $('cway').placeholder = email ? '이메일 주소' : '전화번호';
+      $('cway').type = email ? 'email' : 'tel';
+    });
   });
-  renderCtype();
 
   // 상담 신청 (시안: 실제 전송 없음)
   $('form').addEventListener('submit', function (e) {
     e.preventDefault(); $('form').hidden = true; $('sent').hidden = false;
   });
   $('reset').addEventListener('click', function () {
-    $('form').hidden = false; $('sent').hidden = true;
+    $('form').reset(); $('form').hidden = false; $('sent').hidden = true;
   });
 
   // 모바일 메뉴
   var burger = $('burger'), mnav = $('mnav');
-  function setMenu(open) { mnav.hidden = !open; burger.setAttribute('aria-expanded', open); }
+  function setMenu(o) { mnav.hidden = !o; burger.setAttribute('aria-expanded', o); }
   burger.addEventListener('click', function () { setMenu(mnav.hidden); });
 
-  // 페이지 전환 (#home, #about, #programs, #contact)
+  // 페이지 전환 (#home, #about, #programs, #hiv, #contact, #news)
   function route() {
     var page = (location.hash || '#home').slice(1);
     if (!pages[page]) page = 'home';
@@ -447,16 +616,16 @@ a.contact-card:hover{border-color:#f0a0aa;text-decoration:none;color:#faf8f5}
       el.hidden = el.dataset.page.split(' ').indexOf(page) < 0;
     });
     document.querySelectorAll('[data-nav]').forEach(function (a) {
-      var on = a.dataset.nav === page && page !== 'home';
+      var on = a.dataset.nav === page;
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (page !== 'home') {
-      $('crumb').textContent = pages[page];
-      $('subTitle').textContent = pages[page];
-      $('subDesc').textContent = subs[page];
+      $('crumb').textContent = pages[page].name;
+      $('subTitle').textContent = pages[page].name;
+      $('subDesc').textContent = pages[page].desc;
     }
-    document.title = (page === 'home' ? '' : pages[page] + ' | ') + '사단법인 한국가톨릭레드리본';
+    document.title = (page === 'home' ? '' : pages[page].name + ' | ') + '사단법인 한국가톨릭레드리본';
     setMenu(false);
     window.scrollTo(0, 0);
   }
